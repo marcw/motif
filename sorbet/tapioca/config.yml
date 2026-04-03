@@ -1,0 +1,9 @@
+gem:
+  exclude:
+    - motif-breadcrumbs
+dsl:
+  # Add your `dsl` command parameters here:
+  #
+  # exclude:
+  # - SomeGeneratorName
+  # workers: 5
