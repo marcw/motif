@@ -1,3 +1,4 @@
+# typed: false
 # frozen_string_literal: true
 
 require "test_helper"
@@ -31,7 +32,7 @@ class Motif::Breadcrumbs::TrailTest < ActiveSupport::TestCase
   test "push expands a segment into multiple crumbs" do
     segment = Class.new(Motif::Breadcrumbs::Segment) do
       def to_crumbs
-        [crumb("Workspaces", "/workspaces"), crumb("My Workspace", "/workspaces/1")]
+        [ crumb("Workspaces", "/workspaces"), crumb("My Workspace", "/workspaces/1") ]
       end
     end
 
@@ -114,7 +115,7 @@ class Motif::Breadcrumbs::TrailTest < ActiveSupport::TestCase
     @trail.push("Home", "/")
     @trail.push("About", "/about")
 
-    assert_equal ["Home", "About"], @trail.map(&:text)
+    assert_equal [ "Home", "About" ], @trail.map(&:text)
   end
 
   test "crumbs returns the raw array" do

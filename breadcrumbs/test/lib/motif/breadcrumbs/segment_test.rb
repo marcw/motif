@@ -1,3 +1,4 @@
+# typed: false
 # frozen_string_literal: true
 
 require "test_helper"
@@ -15,7 +16,7 @@ class Motif::Breadcrumbs::SegmentTest < ActiveSupport::TestCase
       end
 
       def to_crumbs
-        [crumb("Section", "/section"), crumb(@name, "/section/#{@name.downcase}")]
+        [ crumb("Section", "/section"), crumb(@name, "/section/#{@name.downcase}") ]
       end
     end
 
@@ -32,7 +33,7 @@ class Motif::Breadcrumbs::SegmentTest < ActiveSupport::TestCase
       end
 
       def to_crumbs
-        [crumb("Section", "/section"), crumb(@name, "/section/#{@name.downcase}")]
+        [ crumb("Section", "/section"), crumb(@name, "/section/#{@name.downcase}") ]
       end
     end
 
@@ -46,7 +47,7 @@ class Motif::Breadcrumbs::SegmentTest < ActiveSupport::TestCase
   test "supports icon in the crumb factory" do
     segment_class = Class.new(Motif::Breadcrumbs::Segment) {
       def to_crumbs
-        [crumb("Home", "/", "home")]
+        [ crumb("Home", "/", "home") ]
       end
     }
 

@@ -1,11 +1,11 @@
-require "breadcrumbs/version"
-require "breadcrumbs/railtie"
+# typed: strict
+require "motif/breadcrumbs/version"
+require "motif/breadcrumbs/railtie"
 
-require "breadcrumbs/controller"
-require "breadcrumbs/crumb"
-require "breadcrumbs/railtie"
-require "breadcrumbs/segment"
-require "breadcrumbs/trail"
+require "motif/breadcrumbs/controller"
+require "motif/breadcrumbs/crumb"
+require "motif/breadcrumbs/segment"
+require "motif/breadcrumbs/trail"
 
 module Motif
   module Breadcrumbs

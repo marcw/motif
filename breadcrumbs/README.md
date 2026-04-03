@@ -1,17 +1,17 @@
 # Motif::Breadcrumbs
 
-A Rails Engine for breadcrumb trail management. Provides a typed data model,
-ViewComponents for rendering, schema.org JSON-LD structured data, and a
-composable Segment pattern for encapsulating complex breadcrumb logic.
+Breadcrumb trail management for Rails applications.
 
-Part of the Motif CMS building blocks.
+Provides a typed data model, ViewComponents for rendering, schema.org JSON-LD
+structured data, and a composable Segment pattern for encapsulating complex
+breadcrumb logic.
 
 ## Installation
 
 Add to your `Gemfile`:
 
 ```ruby
-gem "motif-breadcrumbs", path: "../motif/breadcrumbs"
+gem "motif-breadcrumbs"
 ```
 
 Run `bundle install`.
@@ -24,6 +24,7 @@ Run `bundle install`.
 class ApplicationController < ActionController::Base
   include Motif::Breadcrumbs::Controller
 
+  # if needed, override initialize_breadcrumbs to add a default crumb
   def initialize_breadcrumbs
     super
     breadcrumbs.push("Home", root_path)
@@ -140,7 +141,7 @@ map to the gem's namespace automatically:
 ```
 app/motif/breadcrumbs/application_segment.rb  → Motif::Breadcrumbs::ApplicationSegment
 app/motif/breadcrumbs/workspace_crumbs.rb     → Motif::Breadcrumbs::WorkspaceCrumbs
-app/motif/breadcrumbs/github/repo_crumbs.rb   → Motif::Breadcrumbs::Github::RepoCrumbs
+app/motif/breadcrumbs/foo/bar_crumbs.rb   → Motif::Breadcrumbs::Foo::BarCrumbs
 ```
 
 ### ApplicationSegment
@@ -243,7 +244,7 @@ RSpec.describe Motif::Breadcrumbs::Github::RepositoryCrumbs do
 end
 ```
 
-## Components
+## View Components
 
 ### NavigationComponent
 
@@ -388,4 +389,4 @@ bundle exec tapioca dsl
 
 ## License
 
-Proprietary.
+MIT

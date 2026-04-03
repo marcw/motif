@@ -23,5 +23,5 @@ Gem::Specification.new do |spec|
   end
 
   spec.add_dependency "rails", ">= 8.0.3"
-  spec.add_runtime_dependency "view_component", ">= 3.12"
+  spec.add_dependency "view_component", ">= 3.12"
 end
