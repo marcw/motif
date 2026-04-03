@@ -1,0 +1,13 @@
+<li<%= " aria-current=\"page\"".html_safe if @current %>>
+  <% if @href.present? %>
+    <a href="<%= @href %>">
+      <% if icon? %><%= icon %><% end %>
+      <%= @text %>
+    </a>
+  <% else %>
+    <span>
+      <% if icon? %><%= icon %><% end %>
+      <%= @text %>
+    </span>
+  <% end %>
+</li>

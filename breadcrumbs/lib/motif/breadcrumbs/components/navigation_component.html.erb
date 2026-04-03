@@ -1,0 +1,13 @@
+<nav class="<%= @html_class %>" aria-label="Breadcrumb">
+  <ul>
+    <% @trail.each_with_index do |crumb, idx| %>
+      <% current = @aria_current_on_last && idx == @trail.size - 1 %>
+      <%= render Motif::Breadcrumbs::CrumbComponent.new(
+        text: crumb.text,
+        href: current ? nil : crumb.href,
+        icon: crumb.icon,
+        current: current
+      ) %>
+    <% end %>
+  </ul>
+</nav>
