@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+VERSION_FILE="${ROOT}/MOTIF_VERSION"
+
+usage() {
+  echo "Usage: bin/bump <patch|minor|major>"
+  exit 1
+}
+
+[[ $# -eq 1 ]] || usage
+
+current=$(cat "$VERSION_FILE" | tr -d '[:space:]')
+IFS='.' read -r major minor patch <<< "$current"
+
+case "$1" in
+  major) major=$((major + 1)); minor=0; patch=0 ;;
+  minor) minor=$((minor + 1)); patch=0 ;;
+  patch) patch=$((patch + 1)) ;;
+  *) usage ;;
+esac
+
+new_version="${major}.${minor}.${patch}"
+
+echo "$new_version" > "$VERSION_FILE"
+
+# Update root Gemfile.lock so bundler stays in sync with the new version
+(cd "$ROOT" && bundle lock --update motif-breadcrumbs 2>/dev/null || bundle install)
+
+git -C "$ROOT" add "$VERSION_FILE" Gemfile.lock
+git -C "$ROOT" commit -m "Bump to ${new_version}"
+git -C "$ROOT" tag "v${new_version}"
+
+echo "Bumped ${current} -> ${new_version} and tagged v${new_version}"
