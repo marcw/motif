@@ -32,7 +32,7 @@ jobs:
             rubocop-${{ runner.os }}-${{ env.RUBY_VERSION }}-${{ env.DEPENDENCIES_HASH }}-
 
       - name: Lint code for consistent style
-        run: bin/rubocop -f github
+        run: bundle exec rubocop -f github
 
   test:
     runs-on: ubuntu-latest
@@ -45,6 +45,13 @@ jobs:
         with:
           ruby-version: ruby-3.4.6
           bundler-cache: true
+
+      - name: Install gem dependencies
+        run: |
+          for dir in breadcrumbs; do
+            echo "== Installing dependencies for ${dir} =="
+            (cd "${dir}" && bundle install)
+          done
 
       - name: Run specs
         run: bin/test
