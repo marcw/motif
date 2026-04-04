@@ -22,12 +22,10 @@ jobs:
           ruby-version: ruby-3.4.6
           bundler-cache: true
 
-      - name: Configure RubyGems credentials
-        run: |
-          mkdir -p ~/.gem
-          echo "---" > ~/.gem/credentials
-          echo ":rubygems_api_key: ${{ secrets.RUBYGEMS_API_KEY }}" >> ~/.gem/credentials
-          chmod 0600 ~/.gem/credentials
+      - name: Configure RubyGems trusted publishing credentials
+        uses: rubygems/configure-rubygems-credentials@main
+        with:
+          gem-server: https://rubygems.org
 
       - name: Build and push motif-breadcrumbs
         run: |
