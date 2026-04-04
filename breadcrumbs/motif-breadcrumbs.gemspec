@@ -1,8 +1,8 @@
-require_relative "lib/motif/breadcrumbs/version"
+version = File.read(File.expand_path("../MOTIF_VERSION", __dir__)).strip
 
 Gem::Specification.new do |spec|
   spec.name        = "motif-breadcrumbs"
-  spec.version     = Motif::Breadcrumbs::VERSION
+  spec.version     = version
   spec.authors     = [ "Marc Weistroff" ]
   spec.email       = [ "marc@weistroff.net" ]
   spec.homepage    = "https://github.com/marcw/motif"

@@ -1,5 +1,4 @@
 # typed: strict
-require "motif/breadcrumbs/version"
 require "motif/breadcrumbs/railtie"
 
 require "motif/breadcrumbs/controller"
