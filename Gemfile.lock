@@ -1,7 +1,7 @@
 PATH
   remote: breadcrumbs
   specs:
-    motif-breadcrumbs (0.4.0)
+    motif-breadcrumbs (0.4.1)
       rails (>= 8.0.3)
       view_component (>= 3.12)
 
