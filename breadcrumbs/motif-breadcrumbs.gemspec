@@ -10,10 +10,7 @@ Gem::Specification.new do |spec|
   spec.description = "A Rails Engine providing breadcrumb trail management, ViewComponents for rendering, and schema.org JSON-LD structured data."
   spec.license     = "MIT"
 
-  # Prevent pushing this gem to RubyGems.org. To allow pushes either set the "allowed_push_host"
-  # to allow pushing to a single host or delete this section to allow pushing to any host.
-  spec.metadata["allowed_push_host"] = "TODO: Set to 'http://mygemserver.com'"
-
+  spec.metadata["allowed_push_host"] = "https://rubygems.org"
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/marcw/motif"
   spec.metadata["changelog_uri"] = "https://github.com/marcw/motif/blob/main/CHANGELOG.md"
