@@ -2,11 +2,9 @@
 
 source "https://rubygems.org"
 
-gem "minitest", "~> 6.0"
-
 gem "rubocop-rails-omakase", require: false
 
-gem 'sorbet', :group => :development
+gem "sorbet", group: %i[development test]
 gem 'sexp_processor', require: false
 gem 'tapioca', :group => [:development, :test]
 

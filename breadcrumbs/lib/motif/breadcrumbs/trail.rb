@@ -4,18 +4,17 @@
 module Motif
   module Breadcrumbs
     class Trail
-      extend T::Sig
       include Enumerable
 
-      sig { returns(T::Array[Crumb]) }
+      #: Array[Crumb]
       attr_reader :crumbs
 
-      sig { void }
+      #: -> void
       def initialize
-        @crumbs = T.let([], T::Array[Crumb])
+        @crumbs = [] #: Array[Crumb]
       end
 
-      sig { params(text_or_segment: T.any(String, Segment), href: T.nilable(String), icon: T.nilable(String)).void }
+      #: (String | Segment, ?String?, ?String?) -> void
       def push(text_or_segment, href = nil, icon = nil)
         if text_or_segment.respond_to?(:to_crumbs)
           @crumbs.concat(text_or_segment.to_crumbs)
@@ -24,7 +23,7 @@ module Motif
         end
       end
 
-      sig { returns(T.nilable(Crumb)) }
+      #: -> Crumb?
       def pop
         @crumbs.pop
       end
@@ -33,27 +32,27 @@ module Motif
         @crumbs.each(&block)
       end
 
-      sig { returns(Integer) }
+      #: -> Integer
       def size
         @crumbs.size
       end
 
-      sig { returns(T::Boolean) }
+      #: -> bool
       def any?
         @crumbs.any?
       end
 
-      sig { returns(T::Boolean) }
+      #: -> bool
       def empty?
         @crumbs.empty?
       end
 
-      sig { returns(T.nilable(Crumb)) }
+      #: -> Crumb?
       def last
         @crumbs.last
       end
 
-      sig { params(index: Integer).returns(T.nilable(Crumb)) }
+      #: (Integer) -> Crumb?
       def [](index)
         @crumbs[index]
       end

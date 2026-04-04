@@ -1,4 +1,6 @@
 --dir
 .
+--enable-experimental-rbs-comments
 --ignore=/tmp/
 --ignore=/vendor/bundle
+--ignore=/breadcrumbs/spec/

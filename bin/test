@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+GEMS=(breadcrumbs)
+
+failures=()
+
+echo "== Running Sorbet type check =="
+if ! (cd "${ROOT}" && bundle exec srb tc); then
+  failures+=("sorbet")
+fi
+
+for gem in "${GEMS[@]}"; do
+  echo ""
+  echo "== Running specs for ${gem} =="
+  if ! (cd "${ROOT}/${gem}" && bundle exec rspec); then
+    failures+=("${gem}")
+  fi
+done
+
+echo ""
+if [ ${#failures[@]} -gt 0 ]; then
+  echo "Failed: ${failures[*]}"
+  exit 1
+else
+  echo "All checks passed!"
+fi

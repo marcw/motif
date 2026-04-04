@@ -4,16 +4,19 @@
 module Motif
   module Breadcrumbs
     class Segment
-      extend T::Sig
-      extend T::Helpers
-      abstract!
+      #: -> void
+      def initialize
+        raise "#{self.class} is abstract and cannot be instantiated directly" if instance_of?(Segment)
+      end
 
-      sig { abstract.returns(T::Array[Crumb]) }
-      def to_crumbs; end
+      #: -> Array[Crumb]
+      def to_crumbs
+        raise NotImplementedError
+      end
 
       private
 
-      sig { params(text: String, href: T.nilable(String), icon: T.nilable(String)).returns(Crumb) }
+      #: (String, ?String?, ?String?) -> Crumb
       def crumb(text, href = nil, icon = nil)
         Crumb.new(text: text, href: href, icon: icon)
       end

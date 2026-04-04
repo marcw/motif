@@ -24,4 +24,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency "rails", ">= 8.0.3"
   spec.add_dependency "view_component", ">= 3.12"
+
+  spec.add_development_dependency "rspec-rails", "~> 7.0"
+  spec.add_development_dependency "capybara"
 end
