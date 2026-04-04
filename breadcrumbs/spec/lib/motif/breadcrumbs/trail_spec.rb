@@ -31,7 +31,7 @@ RSpec.describe Motif::Breadcrumbs::Trail do
     it "expands a segment into multiple crumbs" do
       segment = Class.new(Motif::Breadcrumbs::Segment) do
         def to_crumbs
-          [crumb("Workspaces", "/workspaces"), crumb("My Workspace", "/workspaces/1")]
+          [ crumb("Workspaces", "/workspaces"), crumb("My Workspace", "/workspaces/1") ]
         end
       end
 
@@ -128,7 +128,7 @@ RSpec.describe Motif::Breadcrumbs::Trail do
       trail.push("Home", "/")
       trail.push("About", "/about")
 
-      expect(trail.map(&:text)).to eq(["Home", "About"])
+      expect(trail.map(&:text)).to eq([ "Home", "About" ])
     end
   end
 

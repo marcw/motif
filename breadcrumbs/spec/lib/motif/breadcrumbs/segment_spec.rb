@@ -16,7 +16,7 @@ RSpec.describe Motif::Breadcrumbs::Segment do
         end
 
         def to_crumbs
-          [crumb("Section", "/section"), crumb(@name, "/section/#{@name.downcase}")]
+          [ crumb("Section", "/section"), crumb(@name, "/section/#{@name.downcase}") ]
         end
       end
     end
@@ -40,7 +40,7 @@ RSpec.describe Motif::Breadcrumbs::Segment do
   it "supports icon in the crumb factory" do
     segment_class = Class.new(described_class) do
       def to_crumbs
-        [crumb("Home", "/", "home")]
+        [ crumb("Home", "/", "home") ]
       end
     end
 

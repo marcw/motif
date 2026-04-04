@@ -1,4 +1,5 @@
 # typed: false
+
 require "rails/railtie"
 
 module Motif
