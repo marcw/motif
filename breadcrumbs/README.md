@@ -134,15 +134,18 @@ This makes complex multi-crumb logic **encapsulated**, **testable**, and
 
 ### Directory convention
 
-Place your segments in `app/motif/breadcrumbs/`. The Engine registers
-`app/motif` as a Zeitwerk autoload root under the `Motif` namespace, so files
-map to the gem's namespace automatically:
+Place your segments in `app/motif/breadcrumbs/`. Rails treats `app/motif` as a
+Zeitwerk autoload root, so the `motif` directory name is stripped from the
+namespace. Files map to `Breadcrumbs::*`:
 
 ```
-app/motif/breadcrumbs/application_segment.rb  → Motif::Breadcrumbs::ApplicationSegment
-app/motif/breadcrumbs/workspace_crumbs.rb     → Motif::Breadcrumbs::WorkspaceCrumbs
-app/motif/breadcrumbs/foo/bar_crumbs.rb   → Motif::Breadcrumbs::Foo::BarCrumbs
+app/motif/breadcrumbs/application_segment.rb  → Breadcrumbs::ApplicationSegment
+app/motif/breadcrumbs/workspace_crumbs.rb     → Breadcrumbs::WorkspaceCrumbs
+app/motif/breadcrumbs/foo/bar_crumbs.rb       → Breadcrumbs::Foo::BarCrumbs
 ```
+
+Segments inherit from `Motif::Breadcrumbs::Segment` using the fully qualified
+name.
 
 ### ApplicationSegment
 
@@ -151,13 +154,11 @@ Create an app-level base class that includes Rails URL helpers. This mirrors the
 
 ```ruby
 # app/motif/breadcrumbs/application_segment.rb
-module Motif
-  module Breadcrumbs
-    class ApplicationSegment < Segment
-      # Route helpers are included at runtime via `send` to avoid Sorbet
-      # error 4002 (dynamic constant in `include`).
-      send(:include, Rails.application.routes.url_helpers)
-    end
+module Breadcrumbs
+  class ApplicationSegment < Motif::Breadcrumbs::Segment
+    # Route helpers are included at runtime via `send` to avoid Sorbet
+    # error 4002 (dynamic constant in `include`).
+    send(:include, Rails.application.routes.url_helpers)
   end
 end
 ```
@@ -170,17 +171,15 @@ factory method for convenience:
 
 ```ruby
 # app/motif/breadcrumbs/workspace_crumbs.rb
-module Motif
-  module Breadcrumbs
-    class WorkspaceCrumbs < ApplicationSegment
-      def initialize(workspace:)
-        @workspace = workspace
-      end
+module Breadcrumbs
+  class WorkspaceCrumbs < ApplicationSegment
+    def initialize(workspace:)
+      @workspace = workspace
+    end
 
-      def to_crumbs
-        [crumb("Workspaces", workspaces_path),
-         crumb(@workspace.name, workspace_path(@workspace))]
-      end
+    def to_crumbs
+      [crumb("Workspaces", workspaces_path),
+       crumb(@workspace.name, workspace_path(@workspace))]
     end
   end
 end
@@ -192,30 +191,28 @@ Segments can include other segments by concatenating their `to_crumbs` output:
 
 ```ruby
 # app/motif/breadcrumbs/github/repository_crumbs.rb
-module Motif
-  module Breadcrumbs
-    class Github::RepositoryCrumbs < ApplicationSegment
-      def initialize(repository:, user: nil)
-        @repository = repository
-        @user = user
-      end
+module Breadcrumbs
+  class Github::RepositoryCrumbs < ApplicationSegment
+    def initialize(repository:, user: nil)
+      @repository = repository
+      @user = user
+    end
 
-      def to_crumbs
-        crumbs = []
-        if @user && (workspace = shared_workspace)
-          crumbs.concat(WorkspaceCrumbs.new(workspace: workspace).to_crumbs)
-          crumbs << crumb("GitHub", github_installations_path)
-        end
-        crumbs << crumb(@repository.full_name, github_repository_path(@repository))
-        crumbs
+    def to_crumbs
+      crumbs = []
+      if @user && (workspace = shared_workspace)
+        crumbs.concat(Breadcrumbs::WorkspaceCrumbs.new(workspace: workspace).to_crumbs)
+        crumbs << crumb("GitHub", github_installations_path)
       end
+      crumbs << crumb(@repository.full_name, github_repository_path(@repository))
+      crumbs
+    end
 
-      private
+    private
 
-      def shared_workspace
-        workspaces = @repository.common_workspaces_with(user: @user)
-        workspaces.first if workspaces.size == 1
-      end
+    def shared_workspace
+      workspaces = @repository.common_workspaces_with(user: @user)
+      workspaces.first if workspaces.size == 1
     end
   end
 end
@@ -226,7 +223,7 @@ end
 Segments are independently testable — no controller or request context needed:
 
 ```ruby
-RSpec.describe Motif::Breadcrumbs::Github::RepositoryCrumbs do
+RSpec.describe Breadcrumbs::Github::RepositoryCrumbs do
   let(:repository) { create(:github_repository) }
 
   it "includes repository name" do
@@ -255,7 +252,8 @@ Motif::Breadcrumbs::NavigationComponent.new(
   trail: breadcrumbs,
   html_class: "breadcrumbs text-sm",   # CSS classes on <nav> (default)
   aria_current_on_last: true,          # aria-current="page" on last crumb (default)
-  min_crumbs: 2                        # minimum crumbs to render (default)
+  min_crumbs: 2,                       # minimum crumbs to render (default)
+  icon_renderer: nil                   # optional lambda for icon rendering (default: nil)
 )
 ```
 
@@ -300,15 +298,31 @@ can be used directly for custom rendering.
 Motif::Breadcrumbs::CrumbComponent.new(
   text: "Home",        # display text (required)
   href: "/",           # URL (optional — <a> if present, <span> if nil)
-  icon: "home",        # icon identifier (optional — stored, not rendered by default)
+  icon: "home",        # icon identifier (optional)
   current: false       # adds aria-current="page" (default: false)
 )
 ```
 
-#### Icon slot
+#### Icon rendering
 
-The component provides a `renders_one :icon` slot for rendering icons. The gem
-does not depend on any icon library — your app provides the HTML:
+The `icon` field is an opaque string identifier. The gem does not depend on any
+icon library — your app provides the rendering logic.
+
+**Via `icon_renderer` (recommended):** Pass a lambda to `NavigationComponent`
+that receives an icon name and returns HTML. The renderer is forwarded to each
+`CrumbComponent` automatically:
+
+```erb
+<%= render Motif::Breadcrumbs::NavigationComponent.new(
+  trail: breadcrumbs,
+  icon_renderer: ->(name) { lucide_icon(name, class: "w-4 h-4") }
+) %>
+```
+
+The lambda must return an `html_safe` string (most icon helpers do this).
+
+**Via icon slot (full control):** For standalone `CrumbComponent` usage, the
+`renders_one :icon` slot gives complete control over icon markup:
 
 ```erb
 <%= render Motif::Breadcrumbs::CrumbComponent.new(text: "Home", href: "/") do |c| %>
@@ -317,6 +331,9 @@ does not depend on any icon library — your app provides the HTML:
   <% end %>
 <% end %>
 ```
+
+When both an icon slot and an `icon_renderer` are provided, the slot takes
+priority.
 
 ### JsonLdComponent
 
@@ -372,9 +389,18 @@ end
 
 ### Icon rendering
 
-The `icon` field on `Crumb` is an opaque string identifier. The gem stores it
-but does not render it. Use the `CrumbComponent`'s icon slot or subclass the
-component to integrate with your icon library (Lucide, Heroicons, etc.).
+Pass an `icon_renderer` lambda to `NavigationComponent` to integrate with your
+icon library:
+
+```erb
+<%= render Motif::Breadcrumbs::NavigationComponent.new(
+  trail: breadcrumbs,
+  icon_renderer: ->(name) { heroicon(name, class: "w-4 h-4") }
+) %>
+```
+
+The `CrumbComponent`'s `renders_one :icon` slot is also available for
+fine-grained control when rendering crumbs individually.
 
 ## Sorbet
 
