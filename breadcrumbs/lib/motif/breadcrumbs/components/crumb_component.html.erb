@@ -1,12 +1,12 @@
 <li<%= " aria-current=\"page\"".html_safe if @current %>>
   <% if @href.present? %>
     <a href="<%= @href %>">
-      <% if icon? %><%= icon %><% end %>
+      <% if icon? %><%= icon %><% elsif rendered_icon %><%= rendered_icon %><% end %>
       <%= @text %>
     </a>
   <% else %>
     <span>
-      <% if icon? %><%= icon %><% end %>
+      <% if icon? %><%= icon %><% elsif rendered_icon %><%= rendered_icon %><% end %>
       <%= @text %>
     </span>
   <% end %>
