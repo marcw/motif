@@ -1,7 +1,7 @@
 PATH
   remote: breadcrumbs
   specs:
-    motif-breadcrumbs (0.1.0)
+    motif-breadcrumbs (0.2.0)
       rails (>= 8.0.3)
       view_component (>= 3.12)
 
@@ -135,6 +135,8 @@ GEM
     nio4r (2.7.5)
     nokogiri (1.19.2-arm64-darwin)
       racc (~> 1.4)
+    nokogiri (1.19.2-x86_64-linux-gnu)
+      racc (~> 1.4)
     openssl (3.3.2)
     parallel (1.28.0)
     parser (3.3.11.1)
@@ -239,6 +241,7 @@ GEM
       sorbet-static (= 0.6.13082)
     sorbet-runtime (0.6.13082)
     sorbet-static (0.6.13082-universal-darwin)
+    sorbet-static (0.6.13082-x86_64-linux)
     sorbet-static-and-runtime (0.6.13082)
       sorbet (= 0.6.13082)
       sorbet-runtime (= 0.6.13082)
@@ -290,9 +293,9 @@ GEM
 PLATFORMS
   arm64-darwin-24
   arm64-darwin-25
+  x86_64-linux
 
 DEPENDENCIES
-  minitest (~> 6.0)
   motif-breadcrumbs!
   openssl (~> 3.3.1)
   rubocop-rails-omakase
