@@ -80,4 +80,11 @@ RSpec.describe Motif::Breadcrumbs::NavigationComponent, type: :component do
 
     expect(page.text).to be_empty
   end
+
+  it "forwards link_class to crumb links" do
+    trail = build_trail([ "Home", "/" ], [ "Posts", "/posts" ])
+    render_inline(described_class.new(trail: trail, link_class: "underline hover:text-primary"))
+
+    expect(page).to have_css('a.underline[href="/"]', text: "Home")
+  end
 end

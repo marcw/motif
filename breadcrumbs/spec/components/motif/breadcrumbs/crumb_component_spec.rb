@@ -42,4 +42,16 @@ RSpec.describe Motif::Breadcrumbs::CrumbComponent, type: :component do
 
     expect(page).to have_no_css("svg")
   end
+
+  it "applies link_class to the anchor element" do
+    render_inline(described_class.new(text: "Home", href: "/", link_class: "underline hover:text-primary"))
+
+    expect(page).to have_css('a.underline[href="/"]', text: "Home")
+  end
+
+  it "does not add class attribute to anchor when link_class is nil" do
+    render_inline(described_class.new(text: "Home", href: "/"))
+
+    expect(page).to have_no_css("a[class]")
+  end
 end
