@@ -413,6 +413,19 @@ bundle exec tapioca gems
 bundle exec tapioca dsl
 ```
 
+## Sponsoring
+
+My work on this library is sponsored by [Harmonique Studio](https://harmonique.studio).
+
+If you use Motif in your project, please consider [sponsoring me](https://github.com/sponsors/marcw). **Every bit helps!**
+
+## Usage
+
+motif-breadcrumbs is used in production in these projects:
+
+- [harmonique.one](https://harmonique.one)
+- [Temporio](https://temporiohq.com)
+
 ## License
 
 MIT
